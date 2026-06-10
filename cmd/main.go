@@ -2,12 +2,14 @@ package main
 
 import (
 	"fmt"
+	"workshop/internal"
 )
 
 func main() {
 	fmt.Print("Brainstorm session started\n")
 
-	// Create a root thought (see examples for creating new variables) and let it spark(le)
+	rootIdea := internal.NewThought(internal.GetThoughtFromInspiration())
+	rootIdea.Spark()
 
-	fmt.Println("\nBrainstorm session complete")
+	fmt.Println("Brainstorm session complete")
 }

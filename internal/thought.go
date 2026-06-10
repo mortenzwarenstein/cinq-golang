@@ -1,26 +1,45 @@
 package internal
 
+import (
+	"fmt"
+	"math/rand"
+	"time"
+)
+
 /** import (
 	"fmt"
 	"math/rand"
 	"strings"
 	"sync"
-	"time"
 )
 */
 
-/**
-A thought is missing, so let's create a struct to fix that
-*/
-
-func NewThought() {
-	// Todo: Initialize a thought (make sure to return it and fix its signature)
+type Thought struct {
+	Subject     string
+	Intensity   int
+	Forgettable bool
+	Lifespan    time.Duration
 }
 
-/**
+func NewThought(subject string) *Thought {
+	return &Thought{
+		Subject:     subject,
+		Intensity:   rand.Intn(9) + 1,
+		Forgettable: rand.Intn(4) == 0,
+		Lifespan:    time.Duration(rand.Intn(9)+1) * time.Second,
+	}
+}
+
 func (t *Thought) Spark() {
-	 Todo: bring this method to life after instantiating a thought
-	 1. Check whether the thought doesn't fade, use `Intensity`, `Forgettable` and `Lifespan` to simulate this behaviour. Print when it fades.
-	 2. We'll want to know what the actual thought is: print it to the console
+	if !t.WillStick() {
+		fmt.Printf("\"%s\" (faded)\n", t.Subject)
+		return
+	}
+
+	time.Sleep(t.Lifespan)
+	fmt.Printf("\"%s\" (sparked)\n", t.Subject)
 }
-*/
+
+func (t *Thought) WillStick() bool {
+	return !t.Forgettable && t.Intensity > 0 && t.Lifespan > 0
+}
