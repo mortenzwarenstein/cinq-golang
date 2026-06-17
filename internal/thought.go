@@ -36,7 +36,6 @@ func (t *Thought) Spark() {
 		return
 	}
 
-	time.Sleep(t.Lifespan)
 	fmt.Printf("\"%s\" (sparked)\n", t.Subject)
 }
 
