@@ -8,8 +8,8 @@ import (
 func main() {
 	fmt.Print("Brainstorm session started\n")
 
-	rootIdea := internal.NewThought(internal.GetThoughtFromInspiration())
-	rootIdea.Spark()
+	thought := internal.NewThought(internal.GetThoughtFromInspiration())
+	thought.Spark()
 
 	fmt.Println("Brainstorm session complete")
 }

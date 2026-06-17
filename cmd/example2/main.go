@@ -6,13 +6,6 @@ import (
 	"time"
 )
 
-type Thought struct {
-	Subject     string
-	Intensity   int
-	Forgettable bool
-	Lifespan    time.Duration
-}
-
 func main() {
 	syncRunRestaurant()
 	asyncRunRestaurant()
@@ -49,6 +42,8 @@ func fetchProducts() {
 	time.Sleep(1 * time.Second)
 }
 
+// the defer keyword `defers` the function to run after the surrounding function completes
+// this means that wg.Done() is called AFTER fetchUserAsync() has been called and ensures that wg.Done() is always called.
 func fetchUserAsync(wg *sync.WaitGroup) {
 	defer wg.Done()
 	time.Sleep(1 * time.Second)
