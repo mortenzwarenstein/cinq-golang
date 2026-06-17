@@ -3,16 +3,9 @@ package internal
 import (
 	"fmt"
 	"math/rand"
+	"sync"
 	"time"
 )
-
-/** import (
-	"fmt"
-	"math/rand"
-	"strings"
-	"sync"
-)
-*/
 
 type Thought struct {
 	Subject     string
@@ -30,12 +23,14 @@ func NewThought(subject string) *Thought {
 	}
 }
 
-func (t *Thought) Spark() {
+func (t *Thought) Spark(wg *sync.WaitGroup) {
+	defer wg.Done()
 	if !t.WillStick() {
 		fmt.Printf("\"%s\" (faded)\n", t.Subject)
 		return
 	}
 
+	time.Sleep(t.Lifespan)
 	fmt.Printf("\"%s\" (sparked)\n", t.Subject)
 }
 

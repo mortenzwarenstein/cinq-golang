@@ -46,5 +46,18 @@ deze een `Thought` struct teruggeeft. `NewThought()` accepteert een `string` voo
 ### 2. A train of thoughts
 1. Allemaal leuk en aardig die gedachten, maar het is er nu maar één. Vervang de `thought` variable in `cmd/main.go` met een `slice` van `Thought`-structs (gebruik `make`).
 2. Zorg dat elke entry van de `slice` gevuld is met een `Thought` (let op, `make` initialiseert een `slice` met een zero-value: `nil` voor structs).
-3. Loop over de gedachten en breng ze weer tot leven met `Spark()`
-4. Zie wat er gebeurt als je het draait! (`go run cmd/main.go`)
+3. Een gedachte popt natuurlijk niet altijd zomaar gelijk op. Introduceer een kleine bedenktijd (gebruik hier bijvoorbeeld `Lifespan` uit de `Thought` struct)
+    - Tip: `cmd/example2/main.go`
+4. Loop over de gedachten en breng ze weer tot leven met `Spark()`
+5. Zie wat er gebeurt als je het draait! (`go run cmd/main.go`) - Als het goed is zouden er een paar gedachten voorbij moeten komen.
+    - Optioneel: log de executietijd van je applicatie en schrijf 'm ergens op.
+6. De gedachten zijn alleen allemaal netjes op volgorde en nemen rustig de tijd voordat de volgende gedachten oppopt. In mijn hoofd gaat dat echter vaak nét even wat anders.
+Eigenlijk werken ze een beetje zoals go-routines, dus laten we dat gaan implementeren. Simpeler kan eigenlijk niet, zet de `go` keyword voor de `Spark()` functie.
+7. Run het programma opnieuw en zie wat er gebeurt. 
+   - Alle output lijkt nu helemaal te ontbreken! Dat komt omdat de main-functie klaar is voordat de goroutines iets kunnen doen. De main functie wacht (nog) niet.
+8. Om dit te implementeren hebben we een `WaitGroup` nodig. Een WaitGroup houdt simpelweg een telling bij van `goroutines` en bestaat uit 3 delen:
+    - Het toevoegen van een taak binnen de `WaitGroup` dmv `Add()`: Dit doe je in principe voordat je de taak gaat uitvoeren
+    - Het wachten tot alle taken van de `WaitGroup` zijn voltooid dmv `Wait()`: Dit doe je op het moment dat je wilt dat alle acties zijn voltooid
+    - Het aftikken van een taak doe je dmv `WaitGroup.Done()` en trap je af als de functie die je in een `goroutine` stopt klaar is (`cmd/example2/main.go` bevat een voorbeeld hoe je `defer` hiervoor kan gebruiken)
+9. Run het programma nogmaals en zie je gedachten weer verschijnen, dit keer wat meer door elkaar en tegelijk.
+    - Optioneel 1: log de executietijd nogmaals en vergelijk met stap 5
