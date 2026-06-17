@@ -34,7 +34,7 @@ hebben we een `Thought` struct nodig (zie `cmd/example1/main.go` voor een voorbe
 
     Heb je zelf nog ideeën? Schroom niet om ze te implementeren!
 3. De `Thought` heeft een constructor nodig. Implementeer een `NewThought()` in `internal/thought.go` en zorg ervoor dat
-deze een `Thought` struct teruggeeft. `NewThought()` accepteert een `string` voor het onderwerp. Randomize de intensiteit, of blijft hangen en hoe lang.
+deze een `Thought` struct teruggeeft. `NewThought()` accepteert een `string` voor het onderwerp. Randomize de intensiteit, of het blijft hangen en hoe lang.
    (Gebruik hiervoor `math/rand`)
     - Tip: gebruik `rand.Intn(x)` om een random getal tussen 0 en x te genereren. Voor tijd (`Lifespan`) kun je een combinatie van `time.Duration`, `rand.Intn` en `time.Second` gebruiken.
 4. Laten we de gedachte aanmaken in `cmd/main.go`: definieer een `rootThought` variable en initialiseer een `Thought`.
@@ -42,7 +42,6 @@ deze een `Thought` struct teruggeeft. `NewThought()` accepteert een `string` voo
 6. Tijd om de gedachte tot leven te brengen: Implementeer `Spark()` in `internal/thought.go`. Check of een gedachte niet vervliegt en print het onderwerp.
    Gebruik hiervoor bijv. `fmt.Printf()` (of een van de andere print functies in `fmt`)
 7. Roep `Spark()` uit `cmd/main.go` aan en watch the magic happen.
-
 
 
 
