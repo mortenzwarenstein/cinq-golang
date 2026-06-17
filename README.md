@@ -41,7 +41,10 @@ deze een `Thought` struct teruggeeft. `NewThought()` accepteert een `string` voo
 5. Een gedachte heeft een onderwerp nodig. Roep uit `internal/inspiration.go` de functie `GetThoughtFromInspiration` om die op te halen.
 6. Tijd om de gedachte tot leven te brengen: Implementeer `Spark()` in `internal/thought.go`. Check of een gedachte niet vervliegt en print dit (bijv. sparked/faded) en het onderwerp.
    Gebruik hiervoor bijv. `fmt.Printf()` (of een van de andere print functies in `fmt`)
-7. Roep `Spark()` uit `cmd/main.go` aan en watch the magic happen.
+7. Roep `Spark()` uit `cmd/main.go` aan en watch the magic happen door de applicatie te draaien (`go run cmd/main.go`).
 
-
-
+### 2. A train of thoughts
+1. Allemaal leuk en aardig die gedachten, maar het is er nu maar één. Vervang de `thought` variable in `cmd/main.go` met een `slice` van `Thought`-structs (gebruik `make`).
+2. Zorg dat elke entry van de `slice` gevuld is met een `Thought` (let op, `make` initialiseert een `slice` met een zero-value: `nil` voor structs).
+3. Loop over de gedachten en breng ze weer tot leven met `Spark()`
+4. Zie wat er gebeurt als je het draait! (`go run cmd/main.go`)

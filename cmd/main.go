@@ -6,10 +6,18 @@ import (
 )
 
 func main() {
+	const amountOfThoughts = 5
+
 	fmt.Print("Brainstorm session started\n")
 
-	thought := internal.NewThought(internal.GetThoughtFromInspiration())
-	thought.Spark()
+	thoughts := make([]*internal.Thought, amountOfThoughts)
+	for i := range thoughts {
+		thoughts[i] = internal.NewThought(internal.GetThoughtFromInspiration())
+	}
+
+	for _, thought := range thoughts {
+		thought.Spark()
+	}
 
 	fmt.Println("Brainstorm session complete")
 }
