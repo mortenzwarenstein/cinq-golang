@@ -4,11 +4,10 @@
 - Clone deze repo 
 - Installeer (golang)[https://go.dev/doc/install].
 - Installeer GoLand. IntelliJ met de GoLand plugin en Visual Studio Code kunnen ook, maar daar heb ik minder ervaring mee.
-- Test of het werkt d.m.v. de volgende commando
-  - `go run cmd/main.go`
+
 ## Opdrachten
 ### 0. Draai het project
-Gebruik `go run cmd/main.go` en controleer of er twee regels gelogd worden:
+Gebruik `go run cmd/main.go` en controleer of er twee regels gelogd worden (dan weet je dat je Go correct geïnstalleerd hebt):
 ```
   Brainstorm session started
 
