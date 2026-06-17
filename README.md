@@ -3,17 +3,9 @@
 ## Requirements
 - Clone deze repo 
 - Installeer (golang)[https://go.dev/doc/install].
-- Test of het werkt d.m.v. de volgende commando's
-  - `go run cmd/example1/main.go`
-  - De output met een werkende go-instantie moet zijn: 
-    ```
-      Hello, 21+21=42
-      Hello, 10+32=42
-      Hello, CINQ
-      Hello from Internal
-      Example
-    ```
-  - om het eindresultaat te runnen: `go run cmd/main.go`
+- Installeer GoLand. IntelliJ met de GoLand plugin en Visual Studio Code kunnen ook, maar daar heb ik minder ervaring mee.
+- Test of het werkt d.m.v. de volgende commando
+  - `go run cmd/main.go`
 ## Opdrachten
 ### 0. Draai het project
 Gebruik `go run cmd/main.go` en controleer of er twee regels gelogd worden:
@@ -61,3 +53,22 @@ Eigenlijk werken ze een beetje zoals go-routines, dus laten we dat gaan implemen
     - Het aftikken van een taak doe je dmv `WaitGroup.Done()` en trap je af als de functie die je in een `goroutine` stopt klaar is, bijvoorbeeld in `Thought.Spark()` (`cmd/example2/main.go` bevat een voorbeeld hoe je `defer` hiervoor kan gebruiken)
 9. Run het programma nogmaals en zie je gedachten weer verschijnen, dit keer wat meer door elkaar en tegelijk.
     - Optioneel 1: log de executietijd nogmaals en vergelijk met stap 5
+
+### 3. Recursie: een echte brainstorm
+1. Meestal inspireert de ene gedachte de andere. Laten we dat gaan inbouwen! Vervang de `thoughts`-slice door een `rootIdea` (gewoon weer een enkele `Thought`) en comment alle andere code behalve de logs uit.
+2. Een gedachte moet dan ook op de vrije loop gelaten kunnen worden: Implementeer voor de `Thought`-struct een `Wander()`-functie.
+   Deze functie moet `Spark()` gaan aanroepen en bepaalt hoeveel gedachten deze inspireert. Vergeet ook niet de `WaitGroup` mee te nemen zodat deze doorgegeven kan worden aan `Spark()`.
+3. `Spark()` moet echter ook aangepast worden hiervoor, dus verander de signature om de volgende parameters te accepteren:
+   - een `maxDepth`: hoever mogen de gedachten "wanderen".
+   - een `currentDepth`: hoever is de gedachte al aan het "wanderen".
+   - een `WaitGroup`: die hadden we al vanuit de tweede opdracht.
+4. Dit is waar het tricky wordt: `Spark()` gaat zichzelf aanroepen in een goroutine. Dat betekent dat er een nieuwe thread gestart wordt voor deze `Spark()`-calls.
+5. Check of de `currentDepth` niet de `maxDepth` overschreidt. Als dat wel het geval is print je de gedachte alleen.
+6. Is dit niet zo? Dan kan de `Thought` meerdere andere thoughts spawnen. Doe dit op basis van de `Thought.Intensity` bijvoorbeeld. Om meerder thoughts te genereren kun je de code van de tweede opdracht gebruiken (`cmd/main.go#main()`)
+7. Draai het programma en zie hoe de chaos zich ontpopt. Wat er gebeurt:
+   - We initieren `Wander()`, die `Spark()` aanroept
+   - `Spark()` checkt of er ruimte is om meer gedachten te laten opkomen
+   - `Spark()` roept voor elke gedachte een eigen goroutine aan en wacht van tevens op die gedachten voordat hij aan de parent doorgeeft dat hij klaar is; Hierdoor printen alle gedachten van een child tegelijk.
+   Sommigen zullen eerder klaar geweest zijn.
+   - Bonus: Haal de check voor `maxDepth` & `currentDepth` weg. De gedachten zouden nu bijna exponentieel moeten groeien (er "faden" alsnog gedachten)
+8. Optioneel: Voeg indentation toe om de structuur beter te kunnen zien. Hiervoor kun je de `strings.Repeat()` gebruiken.
