@@ -3,6 +3,7 @@ package internal
 import (
 	"fmt"
 	"math/rand"
+	"strings"
 	"sync"
 	"time"
 )
@@ -23,15 +24,37 @@ func NewThought(subject string) *Thought {
 	}
 }
 
-func (t *Thought) Spark(wg *sync.WaitGroup) {
+func (t *Thought) Wander(wg *sync.WaitGroup) {
+	const maxDepth = 3
+	t.Spark(wg, maxDepth, 0)
+}
+
+func (t *Thought) Spark(wg *sync.WaitGroup, maxDepth int, currentDepth int) {
 	defer wg.Done()
+
+	indent := strings.Repeat("  ", currentDepth)
+
 	if !t.WillStick() {
-		fmt.Printf("\"%s\" (faded)\n", t.Subject)
+		fmt.Printf("%s\"%s\" (faded)\n", indent, t.Subject)
 		return
 	}
 
-	time.Sleep(t.Lifespan)
-	fmt.Printf("\"%s\" (sparked)\n", t.Subject)
+	if currentDepth < maxDepth {
+		fmt.Printf("%s\"%s\" > spawned %d ideas\n", indent, t.Subject, t.Intensity)
+		time.Sleep(t.Lifespan)
+		thoughts := make([]*Thought, t.Intensity)
+		var childWg sync.WaitGroup
+		for i := range thoughts {
+			thoughts[i] = NewThought(GetThoughtFromInspiration())
+		}
+		for _, thought := range thoughts {
+			childWg.Add(1)
+			go thought.Spark(&childWg, maxDepth, currentDepth+1)
+		}
+		childWg.Wait()
+	} else {
+		fmt.Printf("%s\"%s\" (sparked)\n", indent, t.Subject)
+	}
 }
 
 func (t *Thought) WillStick() bool {
